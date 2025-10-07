@@ -1,103 +1,140 @@
+"use client";
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function ScienceProject() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="min-h-screen bg-gradient-to-b from-sky-900 via-indigo-900 to-emerald-900 text-white">
+      {/* Navbar */}
+      <header className="bg-black/50 backdrop-blur-md sticky top-0 z-50">
+        <nav className="container mx-auto flex justify-between items-center p-5">
+          <h1 className="text-2xl font-extrabold text-cyan-300">🔬 Science Hub</h1>
+          <ul className="flex gap-6 text-lg">
+            <li><Link href="#home" className="hover:text-cyan-200">Home</Link></li>
+            <li><Link href="#about" className="hover:text-cyan-200">About</Link></li>
+            <li><Link href="#experiments" className="hover:text-cyan-200">Experiments</Link></li>
+            <li><Link href="#contact" className="hover:text-cyan-200">Contact</Link></li>
+          </ul>
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Hero / Home */}
+      <section id="home" className="relative h-[75vh] flex items-center justify-center text-center">
+        <Image
+          src="/science-hero.jpg"
+          alt="Science hero"
+          layout="fill"
+          objectFit="cover"
+          className="z-[-1] brightness-50"
+        />
+        <div className="bg-black/40 p-8 rounded-2xl max-w-3xl">
+          <h2 className="text-5xl md:text-6xl font-extrabold mb-4 text-cyan-200">Explore Science</h2>
+          <p className="text-lg italic text-cyan-100">
+            Discover experiments, projects, and fun facts — learn by doing.
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* About */}
+      <section id="about" className="container mx-auto py-16 text-center">
+        <h3 className="text-3xl font-bold text-cyan-200 mb-4">About the Hub</h3>
+        <p className="text-lg text-cyan-100 max-w-3xl mx-auto mb-8">
+          Science Hub is a student-friendly collection of simple experiments, explanations,
+          and project ideas. Each activity is designed to build understanding through hands-on
+          practice — perfect for school projects or personal exploration.
+        </p>
+
+        <div className="flex flex-col md:flex-row items-center gap-8 justify-center">
+          <div className="max-w-md bg-white/10 p-6 rounded-2xl">
+            <h4 className="text-xl font-semibold text-cyan-200 mb-2">Why hands-on?</h4>
+            <p className="text-cyan-100">Doing experiments helps you remember core concepts and develop scientific thinking.</p>
+          </div>
+
+          <div className="max-w-md bg-white/10 p-6 rounded-2xl">
+            <h4 className="text-xl font-semibold text-cyan-200 mb-2">Who is this for?</h4>
+            <p className="text-cyan-100">Students, hobbyists, and anyone curious about how the world works.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Experiments / Gallery */}
+      <section id="experiments" className="container mx-auto py-16">
+        <h3 className="text-3xl font-bold text-center text-cyan-200 mb-8">Simple Experiments</h3>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <article className="bg-white/5 rounded-xl overflow-hidden shadow-lg">
+            <Image src="/sci1.jpg" alt="Experiment 1" width={800} height={500} className="object-cover w-full h-48" />
+            <div className="p-4">
+              <h4 className="text-xl font-semibold text-cyan-100">Volcano Model</h4>
+              <p className="text-sm text-cyan-200">Make a safe eruption using baking soda & vinegar — learn chemical reactions.</p>
+            </div>
+          </article>
+
+          <article className="bg-white/5 rounded-xl overflow-hidden shadow-lg">
+            <Image src="/sci2.jpg" alt="Experiment 2" width={800} height={500} className="object-cover w-full h-48" />
+            <div className="p-4">
+              <h4 className="text-xl font-semibold text-cyan-100">Density Layers</h4>
+              <p className="text-sm text-cyan-200">Stack liquids of different densities to see layers form — fun and visual.</p>
+            </div>
+          </article>
+
+          <article className="bg-white/5 rounded-xl overflow-hidden shadow-lg">
+            <Image src="/sci3.jpg" alt="Experiment 3" width={800} height={500} className="object-cover w-full h-48" />
+            <div className="p-4">
+              <h4 className="text-xl font-semibold text-cyan-100">Static Electricity</h4>
+              <p className="text-sm text-cyan-200">Use a balloon to bend water or move small objects — explore charges.</p>
+            </div>
+          </article>
+
+          <article className="bg-white/5 rounded-xl overflow-hidden shadow-lg">
+            <Image src="/sci4.jpg" alt="Experiment 4" width={800} height={500} className="object-cover w-full h-48" />
+            <div className="p-4">
+              <h4 className="text-xl font-semibold text-cyan-100">Plant Growth</h4>
+              <p className="text-sm text-cyan-200">Record how light, water, and soil affect seedlings over days.</p>
+            </div>
+          </article>
+
+          <article className="bg-white/5 rounded-xl overflow-hidden shadow-lg">
+            <Image src="/sci5.jpg" alt="Experiment 5" width={800} height={500} className="object-cover w-full h-48" />
+            <div className="p-4">
+              <h4 className="text-xl font-semibold text-cyan-100">Solar Oven</h4>
+              <p className="text-sm text-cyan-200">Use sunlight to heat small snacks — learn about energy transfer.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* Gallery (larger showcase) */}
+      <section className="container mx-auto py-12 text-center">
+        <h4 className="text-2xl font-semibold text-cyan-200 mb-6">Gallery</h4>
+        <div className="mx-auto max-w-4xl rounded-2xl overflow-hidden shadow-xl border-2 border-cyan-700">
+          <Image src="/sci5.jpg" alt="Gallery highlight" width={1200} height={600} className="object-cover w-full h-72" />
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="container mx-auto py-16 text-center">
+        <h3 className="text-3xl font-bold text-cyan-200 mb-4">Contact & Resources</h3>
+        <p className="text-cyan-100 max-w-2xl mx-auto mb-6">Want experiment instructions or project help? Send a message below.</p>
+
+        <div className="max-w-lg mx-auto bg-white/5 p-6 rounded-2xl shadow-lg space-y-4">
+          <input type="text" placeholder="Your name" className="w-full p-3 rounded-md bg-black/30 text-white" />
+          <input type="email" placeholder="Your email" className="w-full p-3 rounded-md bg-black/30 text-white" />
+          <textarea placeholder="Your message" className="w-full p-3 rounded-md bg-black/30 text-white"></textarea>
+          <button className="w-full py-3 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 font-semibold hover:opacity-90 transition">
+            Send Message
+          </button>
+        </div>
+
+        <div className="mt-8 text-cyan-200">
+          <p>Resources: PDF guides, experiment templates, and video walkthroughs available on request.</p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black/60 py-6 text-center text-cyan-200">
+        <p className="italic">© 2025 Science Hub — Learn. Experiment. Discover.</p>
       </footer>
-    </div>
+    </main>
   );
 }
